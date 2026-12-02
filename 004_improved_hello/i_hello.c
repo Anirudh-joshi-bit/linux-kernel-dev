@@ -1,6 +1,9 @@
 #include <linux/module.h>
 #include <linux/init.h>
 
+#define k "\001"
+
+
 static struct a{
   int val;
   char c;
@@ -14,7 +17,11 @@ static struct a *function (void) {
 
 static int __init i_hello_init (void) {
   
-  printk (KERN_INFO "hii there kernel\n");
+  printk ( k "1 hii there kernel\n");
+  pr_emerg ("this is an emergency message\n");
+  pr_alert ("this is an alert message\n");
+
+  printk (k "0 this is supposed to go to consol");
 
   struct a* stat = function ();
   if (IS_ERR(stat)){

@@ -1,3 +1,4 @@
+# this line tells the kernel to build the file as module
 obj-m += hello.o
 
 all:
